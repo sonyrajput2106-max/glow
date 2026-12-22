@@ -281,31 +281,62 @@ Cloudinary is a possible provider, subject to confirmation. Authorize uploads on
 
 ## 14. UI and design direction
 
-The supplied visual reference is inspiration for layout and mood only. The brand remains **Glow & Grace** and the store sells jewellery, not skincare.
+`design.md` is the single source for visual design. The brand is **Glow & Grace**; the "Gémma" name and content in the reference are not used.
 
-Design principles: premium, minimal, editorial; warm beige, ivory, white and champagne gold; deep brown/charcoal text; elegant serif headings; clean sans-serif body; generous whitespace; restrained borders; quality jewellery photography; clear product specifications and options.
-
-Initial tokens (adjust to approved design assets):
+Tokens (define once in `globals.css`, expose to Tailwind):
 
 ```css
 :root {
-  --color-page: #D8D0CC;
-  --color-surface: #F4F0E9;
-  --color-surface-soft: #E9E1D6;
-  --color-text: #302820;
-  --color-text-muted: #81766A;
-  --color-gold: #B99A65;
-  --color-gold-dark: #967747;
-  --color-border: #D6CBB9;
-  --color-white: #FFFFFF;
-  --font-display: "Cormorant Garamond", serif;
-  --font-body: "DM Sans", sans-serif;
-  --radius-panel: 12px;
+  --color-surface: #F4F0F1;
+  --color-tile: #EDE7E7;
+  --color-ink: #090506;
+  --color-action: #181212;
+  --color-text-secondary: #575354;
+  --color-text-muted: #6F6A6B;
+  --color-divider: #DDD6D7;
+  --color-wine: #4F1D26;
+  --color-wine-deep: #370003;
+  --color-hero-dark: #100708;
+  --font-display: "Noto Serif Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --page-padding: 40px; /* 16px below 768px */
+  --grid-gap: 32px;
   --radius-pill: 999px;
 }
 ```
 
-Possible homepage sections: editorial hero, brand introduction, featured collections, best sellers backed by real product data, craftsmanship/material story, new arrivals, substantiated trust/service information, newsletter and footer.
+Load fonts with `next/font`.
+
+### Screens and components
+
+| Design screen | Route | Components |
+|---|---|---|
+| Hero | `/` | `Header`, `Hero` |
+| Catalogue grid | `/products`, `/collections/[slug]` | `FeatureCarousel`, `ProductCard`, `ProductGrid` |
+| Product detail | `/products/[slug]` | `Breadcrumb`, `ProductGallery`, `SizeSelector`, `SpecList`, `WishlistButton`, `AddToCartButton` |
+
+Screens not in the design (cart, checkout, account, admin) reuse the same tokens, buttons and type. Show the owner a plan before building them.
+
+### Data the product page needs
+- Product name, description, collection and category
+- Images with display order and alt text
+- Variants: size, price, stock
+- Specifications: material, finish, plating, silhouette, set contents, style. Show a row only when real data exists.
+
+The schema in section 6 does not yet cover plating, silhouette, set contents or style. Propose fields for them when designing the schema.
+
+### Header links
+
+| Label | Route |
+|---|---|
+| Catalog | `/products` |
+| Collections | `/collections` |
+| Contacts | `/contact` |
+| Special Offers, Bestsellers, Stores, Delivery | **Decision required:** keep each link or remove it |
+| Account icon | `/account` |
+| Bag icon | `/cart` |
+
+Bestsellers must come from real sales data.
 
 ## 15. Non-functional requirements
 
@@ -348,7 +379,8 @@ Deployment alone does not make the project production-ready.
 8. Tax and invoice rules
 9. Authentication method
 10. Media and email providers
-11. Logo, fonts and product assets
+11. Logo and product assets (fonts follow `design.md`)
+12. Header links: Special Offers, Bestsellers, Stores, Delivery
 
 ## 19. Milestones
 

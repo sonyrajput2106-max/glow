@@ -5,12 +5,19 @@
 
 ## 1. Read project context first
 
-Before changing code, read:
-- `agent.md` — these working rules
-- `architecture.md` — technical architecture and domain model
-- `design.md` — approved visual direction, when available
+Before changing code, read these files in the project root:
+1. `agent.md`: working rules (how to work)
+2. `architecture.md`: technical architecture and domain model (what to build)
+3. `design.md`: approved visual design (how it looks)
 
-If documents conflict, follow the owner's latest explicit decision and update the relevant document. Ask one focused question if a missing decision blocks safe implementation.
+**If instructions conflict:** the owner's latest explicit decision wins. Otherwise `design.md` decides visual matters, `architecture.md` decides technical matters and this file decides working process. Security, pricing and payment rules are never relaxed for a visual reason. Tell the owner about the conflict and update the outdated file.
+
+### How to handle each task
+1. Read the three files and inspect the related code.
+2. Reply with a short plan: goal, files to change, anything unclear.
+3. Wait for approval before installing packages, changing the database schema, deleting files or doing anything hard to undo. Small, clearly requested changes can go ahead.
+4. Do one small task at a time.
+5. Verify it, report the result and suggest one next step. Then stop.
 
 ## 2. Project identity
 
@@ -18,19 +25,20 @@ Glow & Grace is a premium online jewellery store for gold, diamond and silver pr
 
 The owner knows React and basic development and wants to learn backend development while building a production-grade project. Explain important concepts in easy English.
 
-**Brand rule:** Glow & Grace is the brand. The product domain is jewellery. A supplied “Sage” or skincare reference is visual inspiration only. Never add skincare, cosmetics or Sage branding.
+**Brand rule:** Glow & Grace is the only brand name, and the store sells jewellery. The design reference shows a brand called "Gémma": copy its look, never its name, logo, product names, descriptions, prices or photos. Never add skincare or cosmetics content.
 
 ## 3. Visual direction
 
-Follow the approved reference and `design.md` when available:
-- Premium, minimal and editorial
-- Warm beige, ivory, white and champagne gold
-- Deep brown or charcoal text
-- Elegant serif headings and clean sans-serif body
-- Generous whitespace and restrained borders
-- High-quality jewellery photography
+`design.md` is the approved design. Read it before any UI work and use its tokens instead of hardcoded values.
+- Editorial and minimal, led by photography
+- Soft off-white surfaces, deep oxblood and near-black
+- No gold accent colour in the UI, even for gold products
+- Italic serif (Noto Serif Display) for titles, Inter for everything else
+- Pill buttons, square product images, no shadows, very few borders
 
-Do not make the UI crowded or generic. Do not invent logos, product claims, reviews, certifications or brand assets. Use clearly labelled placeholders until real assets are provided.
+Text in `design.md` taken from the mockup is sample content. Do not invent logos, product claims, reviews, certifications or brand assets. Use clearly labelled placeholders until real assets are provided.
+
+Items marked "(proposed)" in `design.md` may be used as defaults; tell the owner when you apply one.
 
 ## 4. Technology and architecture
 
@@ -189,8 +197,8 @@ Every admin operation must be authorized on the server.
 
 ## 16. UI rules
 
-- Follow `design.md` and the approved reference.
-- Keep the experience premium, calm and consistent.
+- Follow `design.md` for layout, components, states and responsive rules.
+- Check each screen at 375px, 768px and 1440px widths.
 - Use real jewellery imagery or clearly labelled placeholders.
 - Make product options, specifications, price and availability clear.
 - Build mobile-first responsive layouts.
